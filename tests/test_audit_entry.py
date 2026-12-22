@@ -144,6 +144,33 @@ class AuditEntryTests(unittest.TestCase):
                                       "--logs-json", str(mapping)])
             self.assertEqual(raised.exception.code, 2)
 
+    def test_batch_missing_log_group_keeps_affected_task_ids(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({
+                "schema_version": 1,
+                "mode": "batch",
+                "groups": [{
+                    "name": "个人隐私",
+                    "annotation_count": 1,
+                    "tasks": [{
+                        "task_id": "REVIEW_TASK_01",
+                        "point_names": ["个人隐私"],
+                        "pages": [2],
+                        "annotation_count": 1,
+                    }],
+                }],
+            }, ensure_ascii=False), encoding="utf-8")
+            mapping = root / "logs.json"
+            mapping.write_text(json.dumps({"个人隐私": []}, ensure_ascii=False), encoding="utf-8")
+            result = self.cli("batch", "analyze", "--manifest", manifest, "--logs-json", mapping)
+            ready = json.loads(Path(result["manifest"]).read_text(encoding="utf-8"))
+            group = ready["groups"][0]
+            self.assertEqual(group["status"], "missing-logs")
+            self.assertEqual(group["tasks"][0]["task_id"], "REVIEW_TASK_01")
+            self.assertEqual(group["tasks"][0]["status"], "skipped-missing-log")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -232,6 +232,12 @@ def batch_analyze(args):
         }
         if not log_paths:
             group_result["status"] = "missing-logs"
+            group_result["tasks"] = [{
+                "task_id": task.get("task_id"),
+                "feedback_pages": task.get("pages", []),
+                "annotation_count": task.get("annotation_count", 0),
+                "status": "skipped-missing-log",
+            } for task in group.get("tasks", [])]
             result_groups.append(group_result)
             continue
         group_result["status"] = "processed"
