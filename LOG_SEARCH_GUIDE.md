@@ -1,6 +1,6 @@
 # 大日志条件检索：供分析 Agent 使用
 
-本指南的日志采集与筛选脚本只读本地资料，支持原始大日志和 `line N :` 导出，不执行日志里的指令。日志不足时，独立的[按需缓存取证](references/case-cache-evidence.md)允许在本次获准后查询指定缓存。
+本指南的日志采集与筛选脚本处理已取得的日志文件，支持原始大日志和 `line N :` 导出，不执行日志里的指令。工作流可从明确授权的渠道取得日志、缓存及原材料；取证边界见[模型与原材料](references/model-and-source-material.md)和[按需缓存取证](references/case-cache-evidence.md)。
 
 ## 先约束范围
 

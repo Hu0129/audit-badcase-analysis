@@ -1,4 +1,4 @@
 interface:
-  display_name: "审核日志离线分析"
-  short_description: "从已下载日志还原医学审核链路，定位误报漏报及异常处理问题"
+  display_name: "审核日志问题分析"
+  short_description: "结合日志、缓存及同版材料还原审核链路，定位误报漏报"
   default_prompt: "使用 $audit-badcase-analysis 分析我上传的审核日志。先按 audit_points/registry.json 选择审核点专属逻辑，再按任务和审核点追踪原因，提供可追溯证据与简短 Bug 草稿；遇到未注册审核点时生成待人工确认的学习草稿，不自动固化业务规则。"
