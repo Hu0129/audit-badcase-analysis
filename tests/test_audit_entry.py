@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import sys
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -125,6 +126,43 @@ class AuditEntryTests(unittest.TestCase):
             brief = json.loads((output_dir / "analysis-ready.json").read_text(encoding="utf-8"))
             self.assertEqual(brief["pages"], [2])
             self.assertEqual(brief["matched_records"], 2)
+            self.assertIsNone(brief["material_evidence"])
+
+    def test_single_can_request_verified_material_without_automatic_download(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            log = root / "single.out"
+            log.write_text(synthetic_log(), encoding="utf-8")
+            output_dir = root / "single"
+            material = {"path": str(output_dir / "material-evidence" / "original.pptx"),
+                        "sha256": "a" * 64}
+            with patch.object(audit_entry, "download_material", return_value=material) as downloader:
+                result = self.cli(
+                    "single", "--task-id", "REVIEW_TASK_01", "--point", "个人隐私",
+                    "--feedback", "需要核对原稿", "--log", log, "--output-dir", output_dir,
+                    "--audit-task-id", "b" * 32, "--environment", "uat",
+                    "--fetch-material", "--allow-network",
+                )
+            downloader.assert_called_once()
+            self.assertEqual(downloader.call_args.args[:4],
+                             ("REVIEW_TASK_01", "b" * 32, "uat", "original"))
+            self.assertEqual(result["material_evidence"], material)
+
+    def test_single_does_not_start_when_material_authorization_inputs_are_missing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            log = root / "single.out"
+            log.write_text(synthetic_log(), encoding="utf-8")
+            output_dir = root / "single"
+            with self.assertRaises(SystemExit) as raised:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    audit_entry.main([
+                        "single", "--task-id", "REVIEW_TASK_01", "--point", "个人隐私",
+                        "--feedback", "需要原稿", "--log", str(log), "--output-dir", str(output_dir),
+                        "--fetch-material",
+                    ])
+            self.assertEqual(raised.exception.code, 2)
+            self.assertFalse(output_dir.exists())
 
     def test_batch_rejects_remote_log_urls(self):
         with tempfile.TemporaryDirectory() as temporary:

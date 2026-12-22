@@ -16,6 +16,8 @@ python scripts/audit_entry.py single `
 
 入口会建立可追溯任务包和审核点索引，并写出 `START_ANALYSIS.md`。随后主 Skill 按路由读取对应 `audit_points/<point-id>/SKILL.md`，继续业务分析。反馈页只作为分析焦点，不缩小首次任务日志采集范围。
 
+若问题涉及原稿字形、备注/脚注和高亮位置、二维码、OCR 裁剪或材料版本，可在单任务命令中按需增加 `--audit-task-id "<审核详情页 ID>" --environment uat --fetch-material --material-kind original --allow-network`。这会通过审核详情核对 TaskID，再下载原始上传文件到任务证据目录；`--material-kind review-pdf` 改取转换预览 PDF。需事先以获准方式配置 `AZ_MATERIAL_BEARER_TOKEN`，与缓存查询 Token 分开。没有详情 ID 或下载权限时保持日志分析路径，并说明材料缺口。用法与取证判断见 [模型与原材料](references/model-and-source-material.md)。
+
 ## 批量入口
 
 第一步按北京时间日期范围查询人工标注的误报注解：
@@ -39,6 +41,8 @@ python scripts/audit_entry.py batch analyze `
 ```
 
 脚本只处理明确填写的本地日志路径；若人工提供了授权的汇总日志地址，先按 [批量取证指南](references/batch-badcase-report.md)获取文件，再填入映射。缺日志分组会标记缺证并跳过，不搜索其他本地目录或猜测地址。结果生成每个任务/审核点证据索引及 `START_ANALYSIS.md`，主 Skill 再逐条读取对应审核点 Skill 完成语义判断。
+
+批量入口不自动下载所有原材料。分析到需要核对某一任务原稿时，可单独运行 `scripts/download_source_material.py --task-id ... --audit-task-id ... --environment uat --kind original --output-dir ... --allow-network`，保留下载清单与 SHA-256；已足以定论的任务无需下载。
 
 ## 审核点路由
 

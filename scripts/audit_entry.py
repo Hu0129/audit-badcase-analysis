@@ -11,6 +11,7 @@ import re
 import sys
 
 import fetch_false_report_annotations as annotations
+from download_source_material import download as download_material
 from prepare_task_package import prepare
 from search_log_evidence import search_index
 from select_audit_point import load_registry, resolve
@@ -336,6 +337,10 @@ def single_task(args):
         raise ValueError("Task ID, audit point and feedback must be non-empty.")
     if any(page < 1 for page in args.page):
         raise ValueError("Pages are 1-based positive integers.")
+    if args.fetch_material and (not args.audit_task_id or not args.environment or not args.allow_network):
+        raise ValueError("Material download requires --audit-task-id, --environment and --allow-network.")
+    if args.allow_network and not args.fetch_material:
+        raise ValueError("--allow-network is only used with --fetch-material in single mode.")
     registry = load_registry(REGISTRY)
     route = route_for(args.point, registry)
     paths = []
@@ -352,6 +357,12 @@ def single_task(args):
         package["task_index"], args.task_id, point=args.point, limit=12,
         excerpt=1600, output=point_file,
     )
+    material = None
+    if args.fetch_material:
+        material = download_material(
+            args.task_id, args.audit_task_id, args.environment, args.material_kind,
+            output_dir / "material-evidence", allow_network=True,
+        )
     brief = {
         "schema_version": 1,
         "mode": "single-analysis-ready",
@@ -361,6 +372,7 @@ def single_task(args):
         "pages": sorted(set(args.page)),
         "feedback": args.feedback,
         "environment": args.environment,
+        "audit_task_id": args.audit_task_id,
         "execution_batch": args.execution_batch,
         "expected": args.expected,
         "actual": args.actual,
@@ -370,6 +382,7 @@ def single_task(args):
         "point_evidence_metadata": str(Path(str(point_file) + ".meta.json").resolve()),
         "matched_records": search["counts"].get("matched_records", 0),
         "package": search["package"],
+        "material_evidence": material,
     }
     write_new_json(output_dir / "analysis-ready.json", brief)
     page_text = ", ".join(f"p{page}" for page in brief["pages"]) or "未提供"
@@ -383,6 +396,7 @@ def single_task(args):
         f"- 反馈：{args.feedback}",
         f"- 预期/实际：{args.expected or '-'} / {args.actual or '-'}",
         f"- 对应审核点 Skill：`{route['skill']}`",
+        f"- 原材料：{('`' + material['path'] + '`') if material else '未获取'}",
         f"- 任务证据包：`{package['task_index']}`",
         f"- 审核点证据：`{point_file.resolve()}`",
         f"- 完整性元数据：`{Path(str(point_file) + '.meta.json').resolve()}`",
@@ -399,6 +413,7 @@ def single_task(args):
         "route": route,
         "task_index": package["task_index"],
         "point_evidence": str(point_file.resolve()),
+        "material_evidence": material,
         "start_analysis": str((output_dir / "START_ANALYSIS.md").resolve()),
         "matched_records": search["counts"].get("matched_records", 0),
         "package_status": search["package"]["status"],
@@ -436,6 +451,10 @@ def build_parser():
     single.add_argument("--log", required=True, action="append")
     single.add_argument("--output-dir", required=True, type=Path)
     single.add_argument("--environment", default="")
+    single.add_argument("--audit-task-id", default="")
+    single.add_argument("--fetch-material", action="store_true")
+    single.add_argument("--material-kind", choices=("original", "review-pdf"), default="original")
+    single.add_argument("--allow-network", action="store_true")
     single.add_argument("--execution-batch", default="")
     single.add_argument("--expected", default="")
     single.add_argument("--actual", default="")
