@@ -14,6 +14,7 @@ description: 按任务、审核点和执行批次分析医学审核日志和缓�
 ## 选择路径
 
 - **审核点路由**：先读取 `audit_points/registry.json`，按审核点名称、服务名或别名选择对应的 `audit_points/<point-id>/SKILL.md`。已有审核点优先复用专属逻辑；未注册审核点使用 `audit_points/generic/SKILL.md`，完成分析后生成学习草稿，不自动升级为正式规则。
+- **统一入口**：单任务使用 `scripts/audit_entry.py single`，传入 TaskID、审核点、反馈页、反馈和本地日志；批量误报使用 `scripts/audit_entry.py batch prepare` 查询日期范围，人工补日志路径后再运行 `batch analyze`。入口脚本只准备任务包和审核点证据，不替代本 Skill 的业务分析；生成 `START_ANALYSIS.md` 后按路由继续读取专属 Skill。
 - **已知任务 ID，默认路径**：用 `scripts/prepare_task_package.py` 创建或校验复用任务包，再用 `scripts/search_log_evidence.py --from-index` 按审核点检索。首次采集对全部输入各扫描两遍，跨文件共享调用 ID；复用完整校验内容哈希，不重新解析。多文件、筛选与偏移补证详见 [日志检索指南](LOG_SEARCH_GUIDE.md)。不要重复只按原文 grep，否则会丢失补回的无任务标记记录。
 - **小日志需要通用诊断报告**：读 [通用分析器](references/generic-analysis.md)。已知任务时直接分析，不必先 `--list`；未知任务才列清单。此路径读取原日志，不把任务包 `task.log` 重新解析以代替归属元数据。
 - **简明处方二维码**：读 [简明处方](references/concise-prescription.md)，对任务包先跑 `scripts/summarize_prescription_qr.py`。默认只看有界摘要，必要时补关键证据，不先跑通用分析器。
@@ -22,6 +23,8 @@ description: 按任务、审核点和执行批次分析医学审核日志和缓�
 - **批量误报表格/分组概览**：读 [批量 Badcase 整理](references/batch-badcase-report.md)，先按每组综合日志地址执行缺日志门槛，再下载指定日志包、拆分任务证据并生成分组 Markdown 报告。
 
 脚本要求 Python 3.9+。默认先读摘要、命中数和来源定位，按需补正文；不要全量打开任务包、提示词、OCR 或重复堆栈。资源限额与遗漏计数见所选路径，不能自动放宽。
+
+入口用法见 [README](README.md)。批量入口在注解查询后暂停等待人工提供本地日志路径；不会猜测或下载综合日志 URL。
 
 ## 证据约束
 

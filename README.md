@@ -5,12 +5,40 @@
 ## 快速开始
 
 ```powershell
-python scripts/select_audit_point.py --point "极端用语提醒"
-python scripts/prepare_task_package.py <日志文件> --task-id <TaskID> --cache-root <证据目录>
-python scripts/search_log_evidence.py <task.ndjson> --from-index --task-id <TaskID> --point "极端用语提醒"
+python scripts/audit_entry.py single `
+  --task-id 2026AZ121413856 `
+  --point "极端用语提醒" `
+  --page 10 `
+  --feedback "第10页疑似误报，核对触发、规则和最终定位" `
+  --log "D:\logs\audit.out" `
+  --output-dir "D:\analysis\2026AZ121413856"
 ```
 
-先读取对应 `audit_points/<point-id>/SKILL.md`，再执行共享日志流程。
+入口会建立可追溯任务包和审核点索引，并写出 `START_ANALYSIS.md`。随后主 Skill 按路由读取对应 `audit_points/<point-id>/SKILL.md`，继续业务分析。反馈页只作为分析焦点，不缩小首次任务日志采集范围。
+
+## 批量入口
+
+第一步按北京时间日期范围查询人工标注的误报注解：
+
+```powershell
+python scripts/audit_entry.py batch prepare `
+  --start-date 2026-12-04 `
+  --end-date 2026-12-04 `
+  --output-dir "D:\analysis\batch-2026-12-04" `
+  --allow-network
+```
+
+只有加 `--allow-network` 才会请求只读注解接口。也可使用完整的已保存响应 JSON，并以 `--input-json` 离线生成分组清单。输出目录含按审核点分组 Markdown、`batch-manifest.json` 和 `logs-to-add.json`。
+
+人工把每组汇总日志的本地路径填入 `logs-to-add.json`，再运行：
+
+```powershell
+python scripts/audit_entry.py batch analyze `
+  --manifest "D:\analysis\batch-2026-12-04\batch-manifest.json" `
+  --logs-json "D:\analysis\batch-2026-12-04\logs-to-add.json"
+```
+
+只处理明确填写的日志路径。缺日志分组会标记缺证并跳过，不搜索其他本地目录、不抓取映射中的 URL。结果生成每个任务/审核点证据索引及 `START_ANALYSIS.md`，主 Skill 再逐条读取对应审核点 Skill 完成语义判断。
 
 ## 审核点路由
 

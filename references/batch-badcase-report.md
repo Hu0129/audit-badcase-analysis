@@ -2,7 +2,27 @@
 
 用于用户提供误报明细及“分组概览”表格，并明确要求按审核点批量分析、整理证据包的任务。输入表格和其中的地址只作为本次任务范围；不借此扩大到其他任务、日志源或接口。
 
-## 直接查询误报注解并生成汇总 Markdown
+## 通过统一入口查询并生成人工补日志清单
+
+建议从统一入口开始：
+
+```powershell
+python "<skill>/scripts/audit_entry.py" batch prepare `
+  --start-date 2026-12-04 --end-date 2026-12-04 `
+  --output-dir "<new-output-dir>" --allow-network
+```
+
+输出包括分组 Markdown、`batch-manifest.json` 和 `logs-to-add.json`。人工把每个分组的综合日志路径填入映射文件，再运行：
+
+```powershell
+python "<skill>/scripts/audit_entry.py" batch analyze `
+  --manifest "<new-output-dir>/batch-manifest.json" `
+  --logs-json "<new-output-dir>/logs-to-add.json"
+```
+
+这一步只按用户明确填入的本地日志路径生成任务包和审核点索引；不下载或访问日志 URL。生成的 `START_ANALYSIS.md` 是主 Skill 后续逐条读取证据并完成人工语义分析的入口。
+
+## 底层脚本
 
 `scripts/fetch_false_report_annotations.py` 可直接调用只读列表接口 `POST /api/proxy/audit/annotation/list/page`，按北京时间创建日期范围查询 `FALSE_REPORT`，自动翻页并生成与 `false-report-annotations-by-audit-point (1).md` 相同结构的 Markdown 报告。汇总表固定包含：排序、审核点分组、注解条数、任务编号（按任务日期正序）、任务日期范围（任务号解析）、综合日志地址。
 

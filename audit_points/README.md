@@ -6,6 +6,14 @@
 python scripts/select_audit_point.py --point "极端用语提醒"
 ```
 
+面向用户的统一入口为 `scripts/audit_entry.py`：
+
+- `single`：接收单个 TaskID、审核点、反馈页、预期/实际、日志路径；
+- `batch prepare`：按日期读取误报注解，生成审核点分组和人工补日志模板；
+- `batch analyze`：人工填好本地日志后，为组内每个任务生成审核点证据包和路由清单。
+
+入口只做确定性采集和分派；业务结论仍由主 Skill 按专属 `SKILL.md` 生成。
+
 已有审核点应优先读取对应 Skill，再执行共享的日志任务包、检索、缓存和报告工具。
 
 ## 新审核点
