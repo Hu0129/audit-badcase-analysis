@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "default_point": "generic",
+  "branch_prefix": "audit-point/",
+  "points": [
+    {
+      "id": "extreme-language",
+      "names": ["极端用语", "极端用语提醒"],
+      "branch": "audit-point/extreme-language",
+      "skill": "audit_points/extreme-language/SKILL.md",
+      "reference": "references/extreme-language.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "personal-privacy",
+      "names": ["个人隐私", "个人隐私信息审核"],
+      "branch": "audit-point/personal-privacy",
+      "skill": "audit_points/personal-privacy/SKILL.md",
+      "reference": "references/personal-privacy.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "concise-prescription",
+      "names": ["简明处方", "简明处方提醒"],
+      "branch": "audit-point/concise-prescription",
+      "skill": "audit_points/concise-prescription/SKILL.md",
+      "reference": "references/concise-prescription.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "promotion-audience-declaration",
+      "names": ["推广材料受众声明提醒", "识别推广材料受众声明提醒"],
+      "branch": "audit-point/promotion-audience-declaration",
+      "skill": "audit_points/promotion-audience-declaration/SKILL.md",
+      "reference": "references/declaration.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "non-promotion-audience-declaration",
+      "names": ["非推广受众声明提醒", "识别非推广材料受众声明提醒"],
+      "branch": "audit-point/non-promotion-audience-declaration",
+      "skill": "audit_points/non-promotion-audience-declaration/SKILL.md",
+      "reference": "references/declaration.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "public-patient-audience-declaration",
+      "names": ["公众/患者疾病教育材料受众声明", "公众患者疾病教育材料受众声明提醒"],
+      "branch": "audit-point/public-patient-audience-declaration",
+      "skill": "audit_points/public-patient-audience-declaration/SKILL.md",
+      "reference": "references/declaration.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "internal-audience-declaration",
+      "names": ["内部材料受众声明", "识别内部材料受众声明提醒"],
+      "branch": "audit-point/internal-audience-declaration",
+      "skill": "audit_points/internal-audience-declaration/SKILL.md",
+      "reference": "references/declaration.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "insurance-declaration",
+      "names": ["医保声明提醒", "识别医保声明提醒"],
+      "branch": "audit-point/insurance-declaration",
+      "skill": "audit_points/insurance-declaration/SKILL.md",
+      "reference": "references/declaration.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "ae-report-declaration",
+      "names": ["AE报告提醒", "识别AE报告声明提醒"],
+      "branch": "audit-point/ae-report-declaration",
+      "skill": "audit_points/ae-report-declaration/SKILL.md",
+      "reference": "references/declaration.md",
+      "status": "reviewed"
+    },
+    {
+      "id": "special-terms",
+      "names": ["特殊用语", "特殊用语提醒"],
+      "branch": "audit-point/special-terms",
+      "skill": "audit_points/special-terms/SKILL.md",
+      "reference": "references/business-rule-template.md",
+      "status": "history-backed-generic"
+    },
+    {
+      "id": "prescription-wording",
+      "names": ["处方字样", "处方字样识别提醒", "识别处方字样识别提醒"],
+      "branch": "audit-point/prescription-wording",
+      "skill": "audit_points/prescription-wording/SKILL.md",
+      "reference": "references/business-rule-template.md",
+      "status": "history-backed-generic"
+    },
+    {
+      "id": "price-announcement",
+      "names": ["价格公示", "价格公示提醒"],
+      "branch": "audit-point/price-announcement",
+      "skill": "audit_points/price-announcement/SKILL.md",
+      "reference": "references/business-rule-template.md",
+      "status": "history-backed-generic"
+    },
+    {
+      "id": "research-brief",
+      "names": ["研究简介", "研究简介审核"],
+      "branch": "audit-point/research-brief",
+      "skill": "audit_points/research-brief/SKILL.md",
+      "reference": "references/business-rule-template.md",
+      "status": "history-backed-generic"
+    },
+    {
+      "id": "comparison-object",
+      "names": ["比较对象", "比较对象审核"],
+      "branch": "audit-point/comparison-object",
+      "skill": "audit_points/comparison-object/SKILL.md",
+      "reference": "references/business-rule-template.md",
+      "status": "history-backed-generic"
+    },
+    {
+      "id": "generic",
+      "names": [],
+      "branch": "audit-point/generic",
+      "skill": "audit_points/generic/SKILL.md",
+      "reference": "references/business-rule-template.md",
+      "status": "fallback"
+    }
+  ]
+}
