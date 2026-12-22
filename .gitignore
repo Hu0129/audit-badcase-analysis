@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local evidence and potentially sensitive artifacts
+audit-evidence-cache/
+audit-log-analysis-results/
+线上QC-badcase分析/
+logs/
+*.out
+*.log
+*.ndjson
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xlsx
+*.xls
+
+# Local source snapshots and token state
+references/audit-source-index.json
+references/declaration-source-manifest.json
+.env
+.env.*
+*.token
+*.cookie
