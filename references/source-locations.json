@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "points": {
+    "privacy": [
+      {
+        "path": "product-audit-case-personal-privacy-info-v2/src/main/java/com/nullht/product/audit/PersonalPrivacyInfoAudit.java",
+        "anchors": {"entry": "protected void doExecute("}
+      },
+      {
+        "path": "product-audit-case-personal-privacy-info-v2/src/main/java/com/nullht/product/audit/handler/PrivacyInfoPostHandler.java",
+        "anchors": {"legacy_post_handler": "public void handle("}
+      },
+      {
+        "path": "product-audit-case-personal-privacy-info-v2/src/main/java/com/nullht/product/audit/handler/v2/PrivacyInfoPostHandlerV2.java",
+        "anchors": {"post_handler_v2": "public void handle("}
+      }
+    ],
+    "extreme-language": [
+      {
+        "path": "product-audit-case-extreme-audit-azv3/src/main/java/com/nullht/product/audit/ExtremeKeywordAudit.java",
+        "anchors": {"entry": "protected void doExecute("}
+      },
+      {
+        "path": "product-audit-case-extreme-audit-azv3/src/main/java/com/nullht/product/audit/strategy/impl/AbstractTweetStrategy.java",
+        "anchors": {"paragraph_dispatch": "AbstractTweetStrategy.process dispatch key="}
+      },
+      {
+        "path": "product-audit-case-extreme-audit-azv3/src/main/java/com/nullht/product/audit/strategy/impl/ProfessionalMedicalCommunicationTweetStrategy.java",
+        "anchors": {
+          "strategy": "protected void doProcess(",
+          "sentence_dispatch": "ProfessionalMedicalCommunicationTweetStrategy.doProcess dispatch,",
+          "all_around": "private void processAllAround("
+        }
+      },
+      {
+        "path": "product-audit-case-extreme-audit-azv3/src/main/java/com/nullht/product/audit/strategy/ExtremeWordStrategy.java",
+        "anchors": {"ai_input": "protected JudgeExtremeWordNewResp judgeExtremeWord("}
+      }
+    ],
+    "concise-prescription": [
+      {
+        "path": "product-audit-case-concise-prescription-reminder/src/main/java/com/nullht/product/audit/chat/ConcisePrescriptionReminderAudit.java",
+        "anchors": {
+          "entry": "protected void doExecute(",
+          "pdf_branch": "private void processPdfFile(",
+          "image_candidates": "private List<ImageCandidateUnit> extractImageCandidateUnits(",
+          "qr_block_candidates": "private List<ImageCandidateUnit> extractQrBlockCandidateUnits(",
+          "model_mapping": "private void mapLLMResultsToChapterInfo(",
+          "line_location": "private boolean locateChapterByLLM(",
+          "pdf_rules": "private void auditPrescriptionForPdf(",
+          "version_comparison": "private void checkTextPrescriptionVersionForPdf("
+        }
+      }
+    ]
+  }
+}
